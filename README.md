@@ -19,7 +19,8 @@ Organisers create an event, share the RSVP link, and hand door staff a code. Sta
 1. In the Interlude dashboard, create a project, then:
    - a **secret key** with the DEVELOPER role, which goes in `INTERLUDE_API_KEY`;
    - a **publishable key**, which goes in `NEXT_PUBLIC_INTERLUDE_PUBLISHABLE_KEY`;
-   - email sign-in, switched on under Auth.
+   - email sign-in, switched on under Auth;
+   - optionally, Google and Apple sign-in (see below).
 2. Copy `.env.example` to `.env.local` and fill it in. `DOORLIST_SECRET` must be at least 32 random characters: `openssl rand -base64 32`.
 3. Install and set up:
 
@@ -34,6 +35,19 @@ In production, set `APP_URL` to the public origin so that ticket and RSVP links 
 
 A Free Interlude project has 5 MB of database space, which is enough for a few thousand tickets. When the project is full, Interlude refuses new rows, and that includes check-ins. Upgrade the plan before a large event.
 
+## Google and Apple sign-in
+
+Organisers can sign in with Google or Apple as well as email. Each Interlude project uses its own provider credentials.
+
+1. In the Interlude dashboard, open the project's Authentication screen and start enabling Google or Apple. The screen shows a **callback URL** with a copy button.
+2. **Google.** In Google Cloud, create an OAuth client of type *Web application*. Paste the callback URL as an authorised redirect URI.
+3. **Apple.** In Apple Developer, create a Services ID with Sign in with Apple. Paste the callback URL as its return URL, then create a Sign in with Apple key (`.p8`).
+4. Back on the Authentication screen, finish enabling each provider:
+   - For Google, enter the client ID and secret.
+   - For Apple, enter the Services ID, Team ID, Key ID and `.p8` key.
+   - For both, add Doorlist's callback page as a redirect URL: `https://your-doorlist-domain/auth/callback`, plus `http://localhost:3010/auth/callback` for local work.
+5. Set `NEXT_PUBLIC_AUTH_PROVIDERS=google,apple`, or list only the providers you enabled. A provider that isn't listed gets no button. This keeps people from clicking into a provider the project hasn't configured.
+
 ## Pages
 
 | Path | Who | What |
@@ -43,6 +57,7 @@ A Free Interlude project has 5 MB of database space, which is enough for a few t
 | `/e/:slug` | public | event page and RSVP |
 | `/t/:token` | guest | the ticket and its QR code |
 | `/scan` | door staff | join with a code, then scan |
+| `/auth/callback` | organiser | finishes a Google or Apple sign-in |
 
 ## Tests
 

@@ -192,3 +192,10 @@ textarea.input { height: auto; min-height: 92px; padding: 12px 14px; resize: ver
   .stats b { font-size: 40px; }
   .hide-sm { display: none; }
 }
+
+.providers { display: grid; gap: 10px; }
+.btn.provider { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn.provider:hover { border-color: var(--ink); }
+.btn.provider.apple { background: #000; color: #fff; border-color: #000; }
+.or { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); font-size: 13px; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }

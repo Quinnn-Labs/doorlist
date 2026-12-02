@@ -4,6 +4,7 @@ import { InterludeError } from 'interlude-sdk'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import Providers from '../../components/Providers.js'
 import { interlude } from '../../lib/client.js'
 
 const messages = {
@@ -53,6 +54,7 @@ export default function Login() {
           <button role="tab" aria-selected={mode === 'in'} onClick={() => setMode('in')}>Sign in</button>
           <button role="tab" aria-selected={mode === 'up'} onClick={() => setMode('up')}>Create account</button>
         </div>
+        <Providers />
         <form className="form" onSubmit={submit}>
           {mode === 'up' && (
             <label className="field">Your name
