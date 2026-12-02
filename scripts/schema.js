@@ -1,0 +1,30 @@
+export const schema = {
+  events: [
+    ['organizer_id', 'uuid', { nullable: false }],
+    ['title', 'text', { nullable: false }],
+    ['slug', 'text', { nullable: false, unique: true }],
+    ['venue', 'text'],
+    ['about', 'text'],
+    ['starts_at', 'timestamptz', { nullable: false }],
+    ['capacity', 'integer', { nullable: false }],
+    ['rsvp_open', 'boolean', { nullable: false, default: 'true' }],
+    ['staff_code_hash', 'text', { unique: true }],
+    ['staff_code_expires_at', 'timestamptz'],
+    ['staff_code_version', 'integer', { nullable: false, default: '0' }],
+  ],
+  tickets: [
+    ['event_id', 'uuid', { nullable: false }],
+    ['holder_name', 'text', { nullable: false }],
+    ['holder_email', 'text'],
+    ['token_hash', 'text', { nullable: false, unique: true }],
+    ['seat_key', 'text', { nullable: false, unique: true }],
+    ['rsvp_key', 'text', { unique: true }],
+    ['source', 'text', { nullable: false }],
+    ['revoked_at', 'timestamptz'],
+  ],
+  checkins: [
+    ['ticket_id', 'uuid', { nullable: false, unique: true }],
+    ['event_id', 'uuid', { nullable: false }],
+    ['staff_name', 'text'],
+  ],
+}
