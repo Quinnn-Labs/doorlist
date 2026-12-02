@@ -21,7 +21,7 @@ Organisers create an event, share the RSVP link, and hand door staff a code. Sta
    - a **publishable key**, which goes in `NEXT_PUBLIC_INTERLUDE_PUBLISHABLE_KEY`;
    - email sign-in, switched on under Auth;
    - optionally, Google and Apple sign-in (see below).
-2. Copy `.env.example` to `.env.local` and fill it in. `DOORLIST_SECRET` must be at least 32 random characters: `openssl rand -base64 32`.
+2. Copy `.env.example` to `.env.local` and fill it in. Every setting is read at runtime, so the same values work locally and on Cloudflare. `DOORLIST_SECRET` must be at least 32 random characters: `openssl rand -base64 32`.
 3. Install and set up:
 
 ```sh
@@ -38,26 +38,26 @@ Doorlist runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/c
 
 ### From GitHub (Workers Builds)
 
-1. In Cloudflare, go to **Workers & Pages → Create → Import a repository** and pick this repo.
-2. Set the build command to `npx opennextjs-cloudflare build` and the deploy command to `npx opennextjs-cloudflare deploy`.
-3. Under **Build variables**, add these. They are compiled into the browser bundle, so they must be present at build time:
-   - `NEXT_PUBLIC_INTERLUDE_PROJECT_ID`
+1. In Cloudflare, go to **Workers & Pages → Create → Import a repository** and pick this repo. The default commands work: `npm run build` builds the Worker, and `npx wrangler deploy` deploys it.
+2. Under the Worker's **Settings → Variables and secrets**, add these. Every value is read when a request comes in, never at build time, so build variables aren't needed.
+   - `INTERLUDE_PROJECT_ID`
+   - `INTERLUDE_API_KEY`, as a secret
    - `NEXT_PUBLIC_INTERLUDE_PUBLISHABLE_KEY`
-   - `NEXT_PUBLIC_AUTH_PROVIDERS`
-4. Under the Worker's **Settings → Variables and secrets**, add these:
-   - `INTERLUDE_PROJECT_ID`, as plain text
-   - `APP_URL`, as plain text: the public origin, e.g. `https://doorlist.example.com`. Ticket and RSVP links are built from it.
-   - `INTERLUDE_API_KEY`, as a **secret**
-   - `DOORLIST_SECRET`, as a **secret**
-5. If you use Google or Apple sign-in, add `APP_URL` + `/auth/callback` as a redirect URL on the project's Authentication screen in Interlude.
+   - `NEXT_PUBLIC_AUTH_PROVIDERS`, for example `google,apple`
+   - `DOORLIST_SECRET`, as a secret
+   - `APP_URL` (optional): the public origin, for example `https://doorlist.example.com`. Ticket and RSVP links are built from it. Without it, they use the address of the request.
+3. If you use Google or Apple sign-in, add your site's origin followed by `/auth/callback` as a redirect URL on the project's Authentication screen in Interlude.
+
+The publishable key and the provider list still reach the browser. The server sends them when each page loads, instead of baking them into the build. The publishable key is meant to be public.
 
 ### From your machine
 
 ```sh
-npm run deploy
+npm run deploy    # build, then deploy using the Worker's settings in Cloudflare
+npm run preview   # the same build, run locally on Cloudflare's runtime with .dev.vars
 ```
 
-This builds with the values in `.env.local` and deploys them, secrets included. `npm run preview` runs the same build locally on Cloudflare's runtime.
+For `preview`, copy `.env.local` to `.dev.vars`.
 
 ### Version note
 

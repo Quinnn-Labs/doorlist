@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3010",
-    "build": "next build",
+    "build": "opennextjs-cloudflare build",
     "start": "next start -p 3010",
     "lint": "eslint .",
     "setup": "node --env-file=.env.local scripts/setup.js",

@@ -1,8 +1,6 @@
 'use client'
 
-import { interlude } from '../lib/client.js'
-
-const enabled = (process.env.NEXT_PUBLIC_AUTH_PROVIDERS || '').split(',').map((p) => p.trim().toLowerCase())
+import { interlude, providers } from '../lib/client.js'
 
 const google = (
   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -25,7 +23,7 @@ const all = [
 ]
 
 export default function Providers() {
-  const shown = all.filter((p) => enabled.includes(p.id))
+  const shown = all.filter((p) => providers().includes(p.id))
   if (!shown.length) return null
   const start = (p) => p.go(interlude().auth, { redirectTo: `${location.origin}/auth/callback` })
   return (

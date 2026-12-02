@@ -1,4 +1,7 @@
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google'
+import { connection } from 'next/server'
+import Config from '../components/Config.js'
+import { publicConfig } from '../lib/env.js'
 import './globals.css'
 
 const sans = Instrument_Sans({ subsets: ['latin'], variable: '--sans' })
@@ -12,10 +15,11 @@ export const metadata = {
 
 export const viewport = { themeColor: '#f2efe8', width: 'device-width', initialScale: 1 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  await connection()
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body><Config value={publicConfig()}>{children}</Config></body>
     </html>
   )
 }

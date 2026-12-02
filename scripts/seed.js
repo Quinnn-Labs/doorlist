@@ -11,7 +11,7 @@ if (!password) {
 }
 
 const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_INTERLUDE_PROJECT_ID,
+  projectId: process.env.INTERLUDE_PROJECT_ID,
   publishableKey: process.env.NEXT_PUBLIC_INTERLUDE_PUBLISHABLE_KEY,
   baseUrl: process.env.NEXT_PUBLIC_INTERLUDE_API_URL,
   storage: memoryStorage(),
