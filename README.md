@@ -27,11 +27,43 @@ Organisers create an event, share the RSVP link, and hand door staff a code. Sta
 ```sh
 npm install
 npm run setup   # creates the tables and constraints; safe to re-run
-npm run seed    # optional: a demo organiser with three events
 npm run dev     # http://localhost:3010
 ```
 
-In production, set `APP_URL` to the public origin so that ticket and RSVP links point at it.
+`npm run seed` adds a demo organiser with three events to the project. Don't run it against a project real people use.
+
+## Deploy to Cloudflare
+
+Doorlist runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). The Worker is called `doorlist` (see `wrangler.jsonc`).
+
+### From GitHub (Workers Builds)
+
+1. In Cloudflare, go to **Workers & Pages → Create → Import a repository** and pick this repo.
+2. Set the build command to `npx opennextjs-cloudflare build` and the deploy command to `npx opennextjs-cloudflare deploy`.
+3. Under **Build variables**, add these. They are compiled into the browser bundle, so they must be present at build time:
+   - `NEXT_PUBLIC_INTERLUDE_PROJECT_ID`
+   - `NEXT_PUBLIC_INTERLUDE_PUBLISHABLE_KEY`
+   - `NEXT_PUBLIC_AUTH_PROVIDERS`
+4. Under the Worker's **Settings → Variables and secrets**, add these:
+   - `INTERLUDE_PROJECT_ID`, as plain text
+   - `APP_URL`, as plain text: the public origin, e.g. `https://doorlist.example.com`. Ticket and RSVP links are built from it.
+   - `INTERLUDE_API_KEY`, as a **secret**
+   - `DOORLIST_SECRET`, as a **secret**
+5. If you use Google or Apple sign-in, add `APP_URL` + `/auth/callback` as a redirect URL on the project's Authentication screen in Interlude.
+
+### From your machine
+
+```sh
+npm run deploy
+```
+
+This builds with the values in `.env.local` and deploys them, secrets included. `npm run preview` runs the same build locally on Cloudflare's runtime.
+
+### Version note
+
+Next is pinned to 16.4.6. With Next 16.5, OpenNext 1.20.19 builds a Worker that fails every request: it tries to `require` `functions-config-manifest.json`. Upgrade Next only once OpenNext supports 16.5.
+
+The sign-in and RSVP rate limits are kept in memory, so on Workers each isolate counts separately. Interlude's own per-IP limits still apply to every sign-in.
 
 A Free Interlude project has 5 MB of database space, which is enough for a few thousand tickets. When the project is full, Interlude refuses new rows, and that includes check-ins. Upgrade the plan before a large event.
 
@@ -65,7 +97,7 @@ Organisers can sign in with Google or Apple as well as email. Each Interlude pro
 npm test
 ```
 
-The tests run against a real Interlude, using the project in `.env.local`. Between them they show:
+The tests run against a real Interlude, using the project in `.env.local`. They create organisers and events, so point `.env.local` at a test project before running them, never at production. Between them they show:
 
 - 50 concurrent scans of one ticket produce exactly one admission;
 - 12 concurrent RSVPs for 5 seats produce 5 tickets;

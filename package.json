@@ -9,18 +9,22 @@
     "lint": "eslint .",
     "setup": "node --env-file=.env.local scripts/setup.js",
     "seed": "node --env-file=.env.local scripts/seed.js",
-    "test": "node --env-file=.env.local --test --test-concurrency=1 \"tests/**/*.test.js\""
+    "test": "node --env-file=.env.local --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "interlude-sdk": "^0.3.1",
     "jsqr": "^1.4.0",
-    "next": "^16.5.0",
+    "next": "16.4.6",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.0"
+    "eslint-config-next": "16.4.6",
+    "wrangler": "^4.170.0"
   }
 }
