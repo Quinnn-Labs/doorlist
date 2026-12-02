@@ -13,8 +13,8 @@ export default async function Ticket({ params }) {
   const ticket = await ticketByToken(token)
   if (!ticket) notFound()
   const [event, [entry]] = await Promise.all([
-    events.get(ticket.event_id),
-    checkins.list({ filters: [{ column: 'ticket_id', op: 'eq', value: ticket.id }], limit: 1 }),
+    events().get(ticket.event_id),
+    checkins().list({ filters: [{ column: 'ticket_id', op: 'eq', value: ticket.id }], limit: 1 }),
   ])
   const state = ticket.revoked_at ? 'revoked' : entry ? 'used' : 'valid'
 
