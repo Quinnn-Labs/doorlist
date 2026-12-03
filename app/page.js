@@ -5,15 +5,15 @@ export default function Home() {
     <>
       <header className="bar">
         <span className="mark">Doorlist</span>
-        <Link href="/login" className="link">Sign in</Link>
+        <div className="bar-right"><span className="eyebrow hide-sm">A better kind of guest list</span><Link href="/login" className="link">Sign in <span aria-hidden="true">↗</span></Link></div>
       </header>
       <main className="wrap">
         <section className="hero">
           <div>
-            <h1 className="serif">Every ticket gets in <em>once.</em></h1>
+            <p className="hero-kicker"><span className="hero-star">✳</span> The door, taken care of <span className="mono">01—03</span></p>
+            <h1 className="serif">A good night<br />starts at the <em>door.</em></h1>
             <p className="lede">
-              Tickets and door check-in for small events. Hand out links, scan them on any phone at the door,
-              and watch the room fill up. A ticket scanned twice, on two phones at the same moment, still gets in once.
+              Thoughtful ticketing for the nights you put your name on. Send a link, greet your guests, and let any phone keep the list.
             </p>
             <div className="actions">
               <Link href="/login" className="btn">Organise an event</Link>
@@ -21,13 +21,13 @@ export default function Home() {
             </div>
           </div>
           <div className="stub sample" aria-hidden="true">
-            <div className="admit">ADMIT ONE</div>
-            <h2>Rooftop Sessions</h2>
-            <p className="muted small mono">SAT 14 MAR · 19:30 · LEKKI</p>
+            <div className="sample-top"><div className="admit">ADMIT ONE</div><span className="sample-number mono">DL—0248</span></div>
+            <h2>Rooftop<br />Sessions</h2>
+            <p className="muted small mono">SAT 14 MAR&nbsp; / &nbsp;19:30&nbsp; / &nbsp;LEKKI</p>
             <hr className="perf" style={{ margin: '22px -24px' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end' }}>
               <div>
-                <p className="eyebrow">Guest</p>
+                <p className="eyebrow">At the door for</p>
                 <p style={{ fontSize: 20, fontWeight: 600, marginTop: 6 }}>Adaeze Okafor</p>
               </div>
               <div className="grid-qr" />
@@ -37,14 +37,17 @@ export default function Home() {
         </section>
         <section className="facts">
           <div>
+            <span className="fact-no mono">01</span>
             <h3>Links, not apps</h3>
             <p className="muted">Guests get a link with their QR code. Nothing to install, nothing to sign up for.</p>
           </div>
           <div>
+            <span className="fact-no mono">02</span>
             <h3>Any phone is a scanner</h3>
             <p className="muted">Share a staff code. Door staff open Doorlist, enter it, and start scanning.</p>
           </div>
           <div>
+            <span className="fact-no mono">03</span>
             <h3>The count is true</h3>
             <p className="muted">Arrivals update every few seconds, and capacity is checked by the database, not by hope.</p>
           </div>
