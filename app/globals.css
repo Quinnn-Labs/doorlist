@@ -210,7 +210,7 @@ textarea.input { height: auto; min-height: 92px; padding: 12px 14px; resize: ver
   --line: #d6cbbb;
   --stamp: #c8492f;
   --go: #376b50;
-  --radius: 5px;
+  --radius: 14px;
 }
 
 body {
@@ -223,14 +223,15 @@ body {
 .mark::after { width: 6px; height: 6px; vertical-align: 3px; }
 .bar-right { gap: 22px; }
 .bar .link { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
-.btn { border-radius: 5px; min-height: 48px; padding-inline: 20px; }
-.btn.sm { min-height: 34px; border-radius: 4px; }
+.btn { border-radius: 999px; min-height: 48px; padding-inline: 20px; }
+.btn.sm { min-height: 34px; border-radius: 999px; }
 .btn:hover { transform: translateY(-2px); }
 .btn.ghost:hover { background: var(--paper-deep); }
-.input, .panel { border-radius: 4px; }
+.input { border-radius: 10px; }
+.panel { border-radius: var(--radius); }
 .input { background: #fffdf8d9; }
 .input:focus { box-shadow: 3px 3px 0 var(--paper-deep); }
-.stub { border-radius: 4px; background-color: var(--card); }
+.stub { border-radius: var(--radius); background-color: var(--card); }
 .panel { box-shadow: 0 2px 0 #211d1908; }
 
 .hero { min-height: 560px; padding: 52px 0 74px; grid-template-columns: 1.25fr .75fr; gap: 56px; }
@@ -262,13 +263,23 @@ body {
 .event-card:hover { transform: translateY(-3px) rotate(-.3deg); box-shadow: 4px 6px 0 #211d1910; }
 .event-card .date { border-right-color: var(--stamp); }
 .event-card .date b { font-size: 42px; }
-.empty { border-radius: 4px; }
+.empty { border-radius: var(--radius); }
 .stats b { letter-spacing: -.05em; }
-.code { border-radius: 4px; }
-.seg { border-radius: 4px; }
-.seg button, .tabs button { border-radius: 3px; }
-.tabs { border-radius: 4px; }
-.pill { border-radius: 3px; }
+.code { border-radius: 10px; }
+.seg { border-radius: 999px; }
+.seg button, .tabs button { border-radius: 999px; }
+.tabs { border-radius: 999px; }
+.pill { border-radius: 999px; }
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 860px) {
   .hero { min-height: auto; padding: 35px 0 54px; gap: 42px; }

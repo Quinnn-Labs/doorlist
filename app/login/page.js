@@ -38,7 +38,7 @@ export default function Login() {
       const auth = interlude().auth
       if (mode === 'up') await auth.signUp({ email: form.email, password: form.password, displayName: form.name || undefined })
       else await auth.signIn({ email: form.email, password: form.password })
-      router.replace('/events')
+      router.push('/events')
     } catch (err) {
       setError((err instanceof InterludeError && messages[err.code]) || err.message || 'Something went wrong.')
       setBusy(false)
@@ -68,7 +68,10 @@ export default function Login() {
             <input className="input" type="password" required value={form.password} onChange={set('password')} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} />
           </label>
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="btn block" disabled={busy}>{busy ? 'One moment…' : mode === 'in' ? 'Sign in' : 'Create account'}</button>
+          <button className="btn block" disabled={busy} aria-live="polite">
+            {busy && <span className="loading-spinner" aria-hidden="true" />}
+            {busy ? mode === 'in' ? 'Signing in…' : 'Creating account…' : mode === 'in' ? 'Sign in' : 'Create account'}
+          </button>
         </form>
       </main>
     </>

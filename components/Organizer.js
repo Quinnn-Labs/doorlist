@@ -40,7 +40,7 @@ export function Bar({ user }) {
       {user && (
         <div className="bar-right">
           <span className="muted small">{user.email}</span>
-          <button className="link" onClick={signOut}>Sign out</button>
+          <button className="btn ghost sm" onClick={signOut}>Sign out</button>
         </div>
       )}
     </header>
