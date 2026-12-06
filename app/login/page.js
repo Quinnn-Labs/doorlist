@@ -49,7 +49,7 @@ export default function Login() {
     <>
       <header className="bar"><Link href="/" className="mark">Doorlist</Link></header>
       <main className="narrow auth">
-        <h1 className="serif" style={{ fontSize: 46, lineHeight: 1 }}>{mode === 'in' ? 'Welcome back.' : 'Run the door.'}</h1>
+        <h1 className="display">{mode === 'in' ? <>Welcome <em>back.</em></> : <>Run the <em>door.</em></>}</h1>
         <div className="tabs" role="tablist">
           <button role="tab" aria-selected={mode === 'in'} onClick={() => setMode('in')}>Sign in</button>
           <button role="tab" aria-selected={mode === 'up'} onClick={() => setMode('up')}>Create account</button>

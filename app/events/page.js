@@ -50,7 +50,7 @@ export default function Events() {
       <main className="wrap">
         <div className="page-head">
           <h1>Your events</h1>
-          {!creating && <button className="btn" onClick={() => setCreating(true)}>New event</button>}
+          {!creating && <button className="btn stamp" onClick={() => setCreating(true)}>New event <span aria-hidden="true">+</span></button>}
         </div>
 
         {creating && (
@@ -86,14 +86,14 @@ export default function Events() {
           <div className="empty">
             <h2>No events yet</h2>
             <p className="muted" style={{ marginBottom: 20 }}>Create one, share its link, and tickets start arriving.</p>
-            <button className="btn" onClick={() => setCreating(true)}>Create your first event</button>
+            <button className="btn stamp" onClick={() => setCreating(true)}>Create your first event</button>
           </div>
         )}
         {upcoming.length > 0 && <List events={upcoming} />}
         {past.length > 0 && (
           <>
             <p className="eyebrow" style={{ margin: '10px 0 14px' }}>Past</p>
-            <List events={past} />
+            <List events={past} past />
           </>
         )}
       </main>
@@ -101,9 +101,9 @@ export default function Events() {
   )
 }
 
-function List({ events }) {
+function List({ events, past = false }) {
   return (
-    <div className="events">
+    <div className={past ? 'events past' : 'events'}>
       {events.map((e) => {
         const d = dateBlock(e.startsAt)
         return (

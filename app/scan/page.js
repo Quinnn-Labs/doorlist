@@ -37,18 +37,18 @@ function Join({ onJoin }) {
     <>
       <header className="bar"><Link href="/" className="mark">Doorlist</Link></header>
       <main className="narrow auth">
-        <h1 className="serif" style={{ fontSize: 46, lineHeight: 1 }}>Working the door.</h1>
-        <p className="muted" style={{ margin: '12px 0 26px' }}>Enter the staff code from the organiser. This phone becomes a scanner for their event.</p>
+        <h1 className="display">Working the <em>door.</em></h1>
+        <p className="lead">Enter the staff code from the organiser. This phone becomes a scanner for their event.</p>
         <form className="form" onSubmit={join}>
           <label className="field">Staff code
-            <input className="input mono" required autoCapitalize="characters" autoComplete="off" placeholder="XXXX-XXXX" maxLength={12}
-              style={{ fontSize: 22, letterSpacing: '0.12em', height: 56 }} value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
+            <input className="input mono staff-code" required autoCapitalize="characters" autoComplete="off" placeholder="XXXX-XXXX" maxLength={12}
+              value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
           </label>
           <label className="field">Which door? <span className="muted small">shown next to each entry</span>
             <input className="input" maxLength={40} placeholder="Main entrance" value={door} onChange={(e) => setDoor(e.target.value)} />
           </label>
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="btn block" disabled={busy}>{busy ? 'Joining…' : 'Start scanning'}</button>
+          <button className="btn stamp block" disabled={busy}>{busy ? 'Joining…' : 'Start scanning'}</button>
         </form>
       </main>
     </>
@@ -151,7 +151,7 @@ function Scanner({ session, onLeave }) {
   return (
     <main className="scan">
       <div className="scan-top">
-        <div><b>{session.event.title}</b><div style={{ opacity: 0.6 }}>{session.door} · {count} admitted here</div></div>
+        <div><b>{session.event.title}</b><div className="sub">{session.door} · {count} admitted here</div></div>
         <button className="link" style={{ color: 'inherit' }} onClick={leave}>Leave</button>
       </div>
       <div className="viewport">
@@ -160,7 +160,7 @@ function Scanner({ session, onLeave }) {
         {camera === 'on' && <div className="reticle" />}
         {camera === 'off' && (
           <div className="verdict wait" style={{ animation: 'none' }}>
-            <div className="big" style={{ fontSize: 40 }}>No camera</div>
+            <div className="big sm">No camera</div>
             <div className="why">Allow camera access, or type the ticket code below.</div>
           </div>
         )}

@@ -25,15 +25,15 @@ export default async function PublicEvent({ params }) {
     <>
       <header className="bar"><Link href="/" className="mark">Doorlist</Link></header>
       <main className="narrow public">
-        <article className="stub poster">
+        <article className="stub paper poster">
           <p className="eyebrow" style={{ color: 'var(--stamp)' }}>You’re invited</p>
-          <h1>{event.title}</h1>
+          <h1 className="display">{event.title}</h1>
           <div className="meta">
             <span className="mono">{when(event.startsAt)}</span>
             {event.venue && <span className="muted">{event.venue}</span>}
           </div>
           {event.about && <p className="about">{event.about}</p>}
-          <hr className="perf" style={{ margin: '26px -26px' }} />
+          <hr className="perf" />
           {past ? <p className="muted">This event has already happened.</p>
             : event.rsvpOpen ? <Rsvp slug={event.slug} />
               : <p className="muted">RSVPs are closed. If you have a ticket, open the link you were sent.</p>}

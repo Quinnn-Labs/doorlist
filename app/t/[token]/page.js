@@ -22,17 +22,17 @@ export default async function Ticket({ params }) {
     <>
       <header className="bar"><Link href="/" className="mark">Doorlist</Link></header>
       <main className="narrow public">
-        <article className={`stub ticket ${state !== 'valid' ? 'used' : ''}`}>
+        <article className={`stub paper ticket ${state !== 'valid' ? 'used' : ''}`}>
           <p className="eyebrow" style={{ color: state === 'valid' ? 'var(--stamp)' : 'var(--muted)' }}>
             {state === 'valid' ? 'Admit one' : state === 'used' ? `Used at ${when(entry.created_at)}` : 'Revoked'}
           </p>
-          <h1 className="serif" style={{ fontSize: 34, lineHeight: 1.05, margin: '10px 0 4px' }}>{event.title}</h1>
+          <h1 className="display">{event.title}</h1>
           <p className="mono small muted">{when(event.starts_at)}</p>
           {event.venue && <p className="small muted">{event.venue}</p>}
           <Qr value={token} label="Ticket QR code" />
-          <hr className="perf" style={{ margin: '18px -24px' }} />
+          <hr className="perf" />
           <p className="eyebrow">Guest</p>
-          <p className="holder" style={{ marginTop: 6 }}>{ticket.holder_name}</p>
+          <p className="holder display">{ticket.holder_name}</p>
           <p className="note" style={{ marginTop: 16 }}>
             {state === 'valid' ? 'Show this at the door. Turn your screen brightness up.' : state === 'used' ? 'This ticket has already been scanned in.' : 'This ticket was cancelled by the organiser.'}
           </p>

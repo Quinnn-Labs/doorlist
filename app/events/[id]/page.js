@@ -47,7 +47,7 @@ export default function EventDashboard() {
       <main className="wrap">
         <div className="page-head">
           <div>
-            <Link href="/events" className="small muted">← All events</Link>
+            <Link href="/events" className="small muted back">← All events</Link>
             <h1 style={{ marginTop: 10 }}>{event.title}</h1>
             <p className="muted" style={{ marginTop: 8 }}>{when(event.startsAt)}{event.venue ? ` · ${event.venue}` : ''}</p>
           </div>

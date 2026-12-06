@@ -24,8 +24,8 @@ export default function Callback() {
       <main className="narrow auth">
         {error ? (
           <>
-            <h1 className="serif" style={{ fontSize: 40, lineHeight: 1.05 }}>Not signed in.</h1>
-            <p className="muted" style={{ margin: '12px 0 24px' }}>{error}</p>
+            <h1 className="display">Not signed <em>in.</em></h1>
+            <p className="lead">{error}</p>
             <Link href="/login" className="btn block">Back to sign in</Link>
           </>
         ) : (
